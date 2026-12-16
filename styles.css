@@ -209,3 +209,98 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 .back-to-top:hover{background:#29342a;transform:translateY(-2px)}
 .back-to-top:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:640px){.back-to-top{right:16px;bottom:16px;width:42px;height:42px}}
+
+/* Polish pass: active nav, header on scroll, lab grid balance, copy email */
+.site-header{transition:box-shadow .25s,background .25s}
+.site-header.is-scrolled{box-shadow:0 6px 24px #10131112}
+.site-nav>a:not(.nav-contact){position:relative}
+.site-nav>a:not(.nav-contact)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1.5px;background:#739e2b;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.site-nav>a.is-active{color:#111}
+.site-nav>a.is-active::after{transform:scaleX(1)}
+@media(max-width:640px){.site-nav>a:not(.nav-contact)::after{display:none}.site-nav>a.is-active{color:#4f7a1c}}
+.craft-card-wide{grid-column:span 2}
+@media(max-width:960px){.craft-card-wide{grid-column:auto}}
+.copy-email{border:0;background:none;padding:0;font:inherit;font-size:11px;color:#c0c8bc;cursor:pointer}
+.copy-email span{color:var(--accent);margin-left:5px}
+.copy-email:hover,.contact-links a:hover{color:#fff}
+.copy-email.is-copied{color:var(--accent)}
+.copy-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Origin menu: let the dropdown escape its card instead of being clipped */
+.craft-card-menu{overflow:visible;z-index:2}
+.craft-card-menu:has(.origin-menu.is-open){z-index:6}
+
+/* Readable at 100% zoom: type scale and proportions for a standard 1x desktop view */
+body{font-size:16px}
+.brand{font-size:13px}
+.site-nav{font-size:13.5px;gap:32px}
+.nav-contact{padding:11px 17px}
+.eyebrow{font-size:11px}
+.micro-label,.hero-meta,.card-topline,.visual-label,.project-meta,.project-status,.edu-stamp{font-size:10.5px}
+.hero-lede{font-size:17px;line-height:1.75;max-width:540px}
+.button,.text-link{font-size:13.5px}
+.hero-card{width:min(100%,380px);height:360px}
+.world-clock-wrap{min-height:228px;gap:12px}
+.world-clock-heading{font-size:10px}
+.world-clock-live{font-size:9px}
+.world-clock-grid{gap:8px}
+.world-clock-item{min-height:54px;padding:8px 10px}
+.world-clock-place{font-size:11.5px;gap:4px}
+.world-clock-place small{font-size:8.5px}
+.world-clock-time{font-size:13px}
+.card-role{font-size:14px}
+.hero-index{font-size:10px}
+.intro-inner{min-height:96px}
+.intro-inner p{font-size:19px}
+.intro-symbol{font-size:28px}
+.section-heading h2,.work-heading h2{font-size:clamp(38px,4.4vw,56px)}
+.about-lede{font-size:21px;line-height:1.5}
+.body-copy{font-size:15.5px;line-height:1.8}
+.about-facts strong{font-size:14px}
+.section-note{font-size:14px;max-width:280px}
+.project-info h3{font-size:27px}
+.project-info p{font-size:14.5px;line-height:1.75}
+.tag-row span{font-size:10.5px;padding:7px 10px}
+.project-link{font-size:13px}
+.visual-number{font-size:11px}
+.work-footnote p{font-size:12px}
+.skill-group{grid-template-columns:230px 1fr;align-items:center}
+.skill-items>span{font-size:14.5px;padding:0 14px}
+.skill-items small{font-size:10px}
+.education-entry strong{font-size:14.5px}
+.education-entry div span{font-size:13px}
+.edu-label{font-size:10px}
+.craft-card{min-height:190px;padding:18px 20px}
+.craft-card-head{font-size:10.5px}
+.craft-card>p{font-size:13px;line-height:1.55}
+.hold-button,.progress-button,.magnetic-button,.origin-trigger{font-size:12px}
+.pill-control button{font-size:11.5px;padding:9px 15px}
+.demo-feedback{font-size:10.5px}
+.skeleton-copy b{font-size:13px}.skeleton-copy span{font-size:11.5px}
+.demo-text-button{font-size:11.5px}
+.origin-menu{width:190px}.origin-menu button{font-size:12px}
+.expand-search input{font-size:13px}
+.tilt-card{width:180px;height:100px}
+.tilt-card>span,.tilt-card small{font-size:9px}
+.tilt-card strong{font-size:19px}
+.contact-copy{font-size:16px;max-width:400px}
+.contact-links{gap:28px}
+.contact-links a,.copy-email{font-size:13.5px}
+.availability{font-size:11px}
+.footer-note,.copyright{font-size:10px}
+@media(max-width:850px){.hero-card{height:340px}.world-clock-wrap{min-height:205px}.world-clock-item{padding:7px 8px}.world-clock-place{font-size:10.5px}.world-clock-time{font-size:12px}.skill-group{grid-template-columns:190px 1fr}}
+@media(max-width:640px){.eyebrow{font-size:10px}.site-nav{font-size:15px}.hero-lede{font-size:16px}.hero-card{width:100%;height:auto;min-height:300px}.world-clock-wrap{min-height:0}.world-clock-item{min-height:48px}.world-clock-place{font-size:11px}.world-clock-place small{font-size:8px}.world-clock-time{font-size:12px}.intro-inner{min-height:90px}.intro-inner p{font-size:16px;line-height:1.45}.section-heading h2,.work-heading h2{font-size:38px}.about-lede{font-size:19px}.body-copy{font-size:15px}.project-info h3{font-size:25px}.project-info p{font-size:14px}.skill-group{grid-template-columns:1fr;align-items:start}.skill-items>span{font-size:14px;padding:0 10px}.education-entry strong{font-size:14px}.education-entry div span{font-size:12.5px}.edu-label{font-size:9px}.craft-card{min-height:0}.contact-copy{font-size:15px}.contact-links{flex-wrap:wrap;gap:16px 22px}.copyright{font-size:9.5px}}
+
+/* Contact: compact height instead of full screen */
+.contact-section{min-height:0;padding:64px 0 60px}
+@media(max-width:640px){.contact-section{padding:56px 0 52px}}
+
+/* Brand gets the nav underline while the hero (top of page) is in view */
+.site-header .brand{position:relative}
+.site-header .brand::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1.5px;background:#739e2b;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.site-header .brand.is-active::after{transform:scaleX(1)}
+
+/* Project order swap: Motohub featured, Drishya in a regular card */
+.project-featured .project-visual{min-height:310px}
+.project-card:not(.project-featured) .travel-visual{min-height:200px}
+@media(max-width:640px){.project-featured .project-visual{min-height:200px}}

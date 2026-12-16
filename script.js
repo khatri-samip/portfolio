@@ -246,7 +246,7 @@
     const open = !originMenu.classList.contains('is-open');
     if (!open) return closeOriginMenu();
     const rect = originTrigger.getBoundingClientRect();
-    const opensRight = rect.left + 170 > window.innerWidth - 12;
+    const opensRight = rect.left + (originMenu.offsetWidth || 190) > window.innerWidth - 12;
     originMenu.style.left = opensRight ? 'auto' : '0';
     originMenu.style.right = opensRight ? '0' : 'auto';
     originMenu.style.transformOrigin = opensRight ? 'top right' : 'top left';
@@ -329,4 +329,89 @@
   btn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
   });
+})();
+
+// Polish pass: active nav link, header shadow, menu dismissal, copy email
+(() => {
+  const header = document.querySelector('.site-header');
+  const menuButton = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.site-nav');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Header shadow once the page is scrolled
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Highlight the nav link for the section in view
+  const links = [...document.querySelectorAll('.site-nav a[href^="#"]')];
+  const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+  const sections = [...byId.keys()].map((id) => document.getElementById(id)).filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        links.forEach((a) => { a.classList.remove('is-active'); a.removeAttribute('aria-current'); });
+        document.querySelector('.site-header .brand')?.classList.remove('is-active');
+        const link = byId.get(entry.target.id);
+        if (link) { link.classList.add('is-active'); link.setAttribute('aria-current', 'true'); }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach((s) => spy.observe(s));
+    // Clear highlight when back in the hero
+    const hero = document.getElementById('top');
+    if (hero) new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => { a.classList.remove('is-active'); a.removeAttribute('aria-current'); });
+      document.querySelector('.site-header .brand')?.classList.add('is-active');
+    }, { rootMargin: '-45% 0px -50% 0px' }).observe(hero);
+  }
+
+  // Close the mobile menu and the demo menu with Escape or an outside click
+  const closeNav = () => {
+    if (!menuButton || !nav || !nav.classList.contains('is-open')) return false;
+    nav.classList.remove('is-open');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open navigation');
+    return true;
+  };
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (closeNav()) { menuButton.focus(); return; }
+    const originMenu = document.getElementById('origin-menu');
+    const originTrigger = document.getElementById('origin-trigger');
+    if (originMenu?.classList.contains('is-open')) {
+      originMenu.classList.remove('is-open');
+      originTrigger?.setAttribute('aria-expanded', 'false');
+      originTrigger?.focus();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    const t = e.target instanceof Element ? e.target : null;
+    if (t && !t.closest('.site-header')) closeNav();
+  });
+
+  // Copy email to clipboard
+  const copyBtn = document.querySelector('.copy-email');
+  const copyStatus = document.querySelector('.copy-status');
+  if (copyBtn) {
+    const original = copyBtn.innerHTML;
+    let timer;
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email;
+      let ok = false;
+      try { await navigator.clipboard.writeText(email); ok = true; } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = email; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand('copy'); } catch (_) {}
+        ta.remove();
+      }
+      copyBtn.innerHTML = ok ? 'Copied <span aria-hidden="true">✓</span>' : 'Copy failed';
+      copyBtn.classList.toggle('is-copied', ok);
+      if (copyStatus) copyStatus.textContent = ok ? 'Email address copied to clipboard' : 'Could not copy email address';
+      clearTimeout(timer);
+      timer = setTimeout(() => { copyBtn.innerHTML = original; copyBtn.classList.remove('is-copied'); }, 2000);
+    });
+  }
 })();
