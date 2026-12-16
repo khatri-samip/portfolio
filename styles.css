@@ -136,3 +136,76 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 .world-clock-time{font:11px var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.04em;color:var(--accent);white-space:nowrap}
 @media(max-width:850px){.world-clock-wrap{min-height:205px}.world-clock-item{min-height:46px;padding:6px 7px}.world-clock-time{font-size:10px}}
 @media(max-width:640px){.world-clock-wrap{min-height:0;gap:8px}.world-clock-grid{gap:6px}.world-clock-item{min-height:43px;padding:6px}.world-clock-place{font-size:8px}.world-clock-place small{font-size:5.5px}.world-clock-time{font-size:10px}}
+
+/* Compact interaction lab */
+.craft-section{padding:80px 0 84px}
+.craft-heading{margin-bottom:32px}
+.craft-heading h2{font-size:clamp(36px,4.2vw,50px)}
+.craft-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.craft-card{min-height:168px;padding:16px 18px}
+.craft-card>p{margin:9px 0 12px}
+.magnetic-zone{height:48px}
+.skeleton-demo{height:62px;padding:10px}
+.demo-text-button{padding-top:8px}
+.tilt-zone{height:96px}
+.tilt-card{width:160px;height:88px;padding:10px 13px}
+.tilt-card strong{font-size:17px}
+.heart-button{width:42px;height:42px;font-size:22px}
+@media(max-width:960px){.craft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.craft-section{padding:64px 0 68px}.craft-heading{margin-bottom:24px}.craft-heading h2{font-size:38px}.craft-grid{grid-template-columns:1fr;gap:8px}.craft-card{min-height:0;padding:16px}}
+
+/* Compact sections to match the interaction lab */
+.hero{min-height:520px;padding-top:72px;padding-bottom:64px}
+.hero h1{font-size:clamp(50px,6.2vw,82px);margin-bottom:22px}
+.hero-lede{font-size:15px;line-height:1.7}
+.hero-actions{margin-top:28px}
+.hero-meta{margin-top:44px}
+.hero-card{height:330px;width:min(100%,340px)}
+.world-clock-wrap{min-height:205px}
+.intro-inner{min-height:88px}
+.intro-inner p{font-size:16px}
+.content-section,.skills-section{gap:60px;padding-top:80px;padding-bottom:84px}
+.section-heading h2,.work-heading h2{font-size:clamp(34px,4.2vw,50px)}
+.about-content,.skills-content{padding-top:32px}
+.about-lede{font-size:19px;margin-bottom:16px}
+.body-copy{font-size:13px;line-height:1.8}
+.about-facts{margin-top:30px;padding-top:20px;gap:18px 26px}
+.work-section{padding:80px 0 84px}
+.work-heading{margin-bottom:36px}
+.project-list{gap:16px}
+.project-card{grid-template-rows:200px 1fr}
+.project-featured{grid-template-rows:1fr;min-height:310px}
+.project-visual{min-height:200px}
+.travel-visual{min-height:310px}
+.project-info{padding:22px 24px 20px}
+.project-featured .project-info{padding:28px 32px}
+.project-info h3{font-size:24px;margin:18px 0 10px}
+.tag-row{margin-top:14px}
+.project-foot{padding-top:16px;margin-top:18px}
+.work-footnote{margin-top:18px}
+.skill-groups{margin-top:30px}
+.skill-group{padding:15px 0}
+.education-block{margin-top:36px}
+.education-title{padding-bottom:14px}
+.education-entry{padding:15px 0}
+.contact-section{padding:80px 0 76px}
+.contact-section h2{font-size:clamp(44px,5.6vw,66px)}
+.contact-copy{margin-top:20px}
+.availability{margin-top:32px}
+.footer-inner{min-height:68px}
+@media(max-width:850px){.hero{min-height:480px;padding-top:60px}.hero-card{height:300px}.world-clock-wrap{min-height:180px}}
+@media(max-width:640px){.hero{min-height:0;padding-top:52px;padding-bottom:52px;gap:34px}.hero h1{font-size:clamp(50px,13vw,70px)}.hero-meta{margin-top:30px}.hero-card{width:100%;height:280px}.intro-inner{min-height:84px}.content-section,.skills-section{padding-top:64px;padding-bottom:68px}.section-heading h2,.work-heading h2{font-size:38px}.about-content,.skills-content{padding-top:24px}.work-section{padding:64px 0 68px}.work-heading{margin-bottom:28px}.project-featured{grid-template-rows:200px auto}.travel-visual{min-height:200px}.project-card{grid-template-rows:190px auto}.contact-section{padding:64px 0}.contact-section h2{font-size:50px}.contact-inner{gap:36px}}
+
+/* Full-height sections: fill the screen below the sticky header, grow if content is taller */
+:root{--header-h:78px}
+.hero,.content-section,.work-section,.craft-section,.contact-section{min-height:calc(100vh - var(--header-h));min-height:calc(100svh - var(--header-h))}
+.hero,.content-section{align-content:center}
+.work-section,.craft-section,.contact-section{display:flex;flex-direction:column;justify-content:center}
+@media(max-width:640px){:root{--header-h:68px}.hero{justify-content:center}}
+
+/* Back to top button */
+.back-to-top{position:fixed;right:24px;bottom:24px;z-index:30;width:46px;height:46px;border:1px solid var(--ink);border-radius:50%;background:var(--ink);color:var(--accent);font-size:18px;font-weight:700;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px #10131126;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}
+.back-to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+.back-to-top:hover{background:#29342a;transform:translateY(-2px)}
+.back-to-top:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:640px){.back-to-top{right:16px;bottom:16px;width:42px;height:42px}}

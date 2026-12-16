@@ -307,3 +307,26 @@
     if (state) state.textContent = liked ? 'LIKED' : 'LIKE';
   });
 })();
+
+// Back to top: visible once the green intro band has scrolled out of view
+(() => {
+  const btn = document.getElementById('back-to-top');
+  const band = document.querySelector('.intro-band');
+  if (!btn || !band) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const past = band.getBoundingClientRect().bottom <= 0;
+    btn.classList.toggle('is-visible', past);
+    btn.tabIndex = past ? 0 : -1;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+  });
+})();
