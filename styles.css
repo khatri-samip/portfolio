@@ -304,3 +304,13 @@ body{font-size:16px}
 .project-featured .project-visual{min-height:310px}
 .project-card:not(.project-featured) .travel-visual{min-height:200px}
 @media(max-width:640px){.project-featured .project-visual{min-height:200px}}
+
+/* Slightly transparent, frosted navbar */
+.site-header{background:rgba(243,242,236,.72);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+@media(max-width:640px){.site-nav{background:rgba(243,242,236,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}}
+
+/* Intro band asterisk rotates with scroll */
+.intro-symbol{display:inline-block;will-change:transform;transform-origin:50% 50%}
+
+/* Keep arrows and symbols as text glyphs, not iOS emoji */
+body{font-variant-emoji:text}

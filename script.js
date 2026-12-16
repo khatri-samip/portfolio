@@ -302,7 +302,7 @@
     const liked = heart.getAttribute('aria-pressed') !== 'true';
     heart.setAttribute('aria-pressed', String(liked));
     heart.classList.toggle('is-liked', liked);
-    heart.textContent = liked ? '♥' : '♡';
+    heart.textContent = liked ? '♥︎' : '♡';
     const state = document.getElementById('heart-state');
     if (state) state.textContent = liked ? 'LIKED' : 'LIKE';
   });
@@ -414,4 +414,34 @@
       timer = setTimeout(() => { copyBtn.innerHTML = original; copyBtn.classList.remove('is-copied'); }, 2000);
     });
   }
+})();
+
+// Intro band ✳︎ rotates with scroll: clockwise going down, anticlockwise going up
+(() => {
+  const star = document.querySelector('.intro-symbol');
+  if (!star || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let ticking = false;
+  const spin = () => {
+    ticking = false;
+    star.style.transform = `rotate(${window.scrollY * 0.4}deg)`;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(spin); }
+  }, { passive: true });
+  spin();
+})();
+
+// Hero corner: today's date in AD (Gregorian), e.g. "WED · 16 DEC 2026 AD"
+(() => {
+  const el = document.getElementById('hero-date');
+  if (!el) return;
+  const fmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric', calendar: 'gregory' });
+  const render = () => {
+    const now = new Date();
+    const p = Object.fromEntries(fmt.formatToParts(now).map(({ type, value }) => [type, value]));
+    el.textContent = `${p.weekday} · ${p.day} ${p.month} ${p.year} AD`.toUpperCase();
+    el.dateTime = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  };
+  render();
+  setInterval(render, 60000);
 })();
