@@ -240,17 +240,20 @@ export class SundialScene {
     this.needsRender = true;
   }
 
-  resize(width, height) {
+  /** `floor` is how far down the canvas the free space reaches, in pixels. */
+  resize(width, height, floor) {
+    const ceiling = Math.min(100, height * 0.14);
+    const free = Math.max(80, floor - ceiling);
     const aspect = width / height;
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, this.narrow ? 2 : 1.5));
     this.renderer.setSize(width, height, false);
     this.camera.aspect = aspect;
     const tan = Math.tan((this.camera.fov * Math.PI) / 360);
     const forWidth = this.blockWidth / (this.narrow ? 0.84 : 0.76) / (2 * tan * aspect);
-    const forHeight = this.blockHeight / (this.narrow ? 0.38 : 0.4) / (2 * tan);
+    const forHeight = this.blockHeight / Math.min(this.narrow ? 0.38 : 0.4, (0.74 * free) / height) / (2 * tan);
     this.distance = Math.max(forWidth, forHeight) + DEPTH;
-    // Sit the block above centre, leaving room for the introduction underneath.
-    this.lookY = -2 * this.distance * tan * (this.narrow ? 0.13 : 0.085);
+    // Centre the block in that free space.
+    this.lookY = -2 * this.distance * tan * (0.5 - (ceiling + free / 2) / height);
     this.camera.updateProjectionMatrix();
     this.needsRender = true;
   }

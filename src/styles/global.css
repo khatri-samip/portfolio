@@ -293,7 +293,7 @@ time {
   top: 0;
   height: 100vh;
   height: 100svh;
-  min-height: 560px;
+  min-height: 320px;
   overflow: hidden;
   background: #12163f;
   color: var(--ink);
@@ -357,7 +357,7 @@ time {
   align-items: center;
   gap: 8px;
   width: fit-content;
-  min-height: 32px;
+  min-height: 44px;
   font-size: var(--small);
   text-decoration: none;
 }
@@ -438,7 +438,8 @@ time {
   height: calc(100% + 16px);
   opacity: 0;
   cursor: grab;
-  touch-action: none;
+  /* Sideways drags move the sun; vertical ones still scroll the page. */
+  touch-action: pan-y;
 }
 
 .track input:active {
@@ -631,6 +632,7 @@ time {
 .work__head p {
   max-width: 30ch;
   margin: clamp(48px, 5vw, 96px) 0 0 auto;
+  text-wrap: balance;
   font-size: var(--lead);
   line-height: 1.28;
 }
@@ -885,10 +887,16 @@ time {
   transition: background-color 0.25s, color 0.25s;
 }
 
-.skills__picker button:hover,
 .skills__picker button[aria-pressed='true'] {
   background: var(--snow);
   color: var(--rhodo);
+}
+
+@media (hover: hover) {
+  .skills__picker button:hover {
+    background: var(--snow);
+    color: var(--rhodo);
+  }
 }
 
 .skills__groups {
@@ -988,7 +996,7 @@ time {
 }
 
 .is-balance .principle__text {
-  font-size: clamp(2.6rem, calc(9.4 * var(--u)), 12rem);
+  font-size: clamp(2.4rem, calc(9.4 * var(--u)), 12rem);
   white-space: nowrap;
 }
 
@@ -1008,11 +1016,6 @@ time {
   letter-spacing: 0;
   line-height: 1.3;
   font-variation-settings: normal;
-}
-
-.is-performance {
-  align-items: flex-end;
-  text-align: right;
 }
 
 .is-intent .principle__text {
@@ -1049,6 +1052,7 @@ time {
 }
 
 .contact__lead {
+  text-wrap: balance;
   max-width: 32ch;
   font-size: var(--lead);
   line-height: 1.28;
@@ -1060,6 +1064,8 @@ time {
 }
 
 .contact__mail a {
+  display: inline-block;
+  padding: 10px 0;
   font-family: var(--display);
   font-size: clamp(1.3rem, 2.5vw, 2.8rem);
   line-height: 1.1;
@@ -1107,15 +1113,19 @@ time {
 }
 
 .clocks ul {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  column-gap: clamp(10px, 2.2vw, 30px);
   margin-top: 26px;
 }
 
 .clocks li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 5.2em 8.4em;
-  gap: 16px;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: baseline;
   padding: 8px 0;
+  white-space: nowrap;
 }
 
 .clocks time {
@@ -1150,7 +1160,7 @@ time {
 
 /* ---------- Smaller screens: their own composition ---------- */
 
-@media (max-width: 900px) {
+@media (max-width: 900px), (max-width: 1100px) and (max-aspect-ratio: 1/1) {
   .nav__links {
     display: none;
   }
@@ -1244,8 +1254,8 @@ time {
   .motohub .motohub__frame img {
     width: auto;
     max-width: none;
-    height: 42vw;
-    min-height: 160px;
+    height: min(42vw, 62vh);
+    min-height: 150px;
   }
 
   .motohub .motohub__frame.is-s img {
@@ -1273,7 +1283,7 @@ time {
   }
 
   .peacock__name {
-    font-size: 28vw;
+    font-size: min(28vw, 24vh);
   }
 
   .peacock__screens {
@@ -1341,12 +1351,12 @@ time {
   }
 
   .principle__text {
-    font-size: 13.4vw;
+    font-size: min(13.4vw, 13vh);
     font-variation-settings: 'wdth' 80, 'wght' 900;
   }
 }
 
-@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+@media (max-width: 560px), (max-aspect-ratio: 1/1) {
   .hero__base {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
@@ -1404,7 +1414,7 @@ time {
 }
 
 /* Short phones */
-@media (max-width: 900px) and (max-height: 740px) {
+@media (max-width: 560px) and (max-height: 740px) {
   .skills__title {
     font-size: 7.6vw;
   }
@@ -1435,12 +1445,164 @@ time {
 }
 
 /* Short landscape windows */
-@media (min-width: 761px) and (max-height: 700px) {
+@media (min-width: 561px) and (min-aspect-ratio: 1/1) and (max-height: 700px) {
   .hero__note {
     display: none;
   }
 
   .hero__lead {
     font-size: 1.3rem;
+  }
+}
+
+/* ---------- Tablets: use the extra width ---------- */
+
+@media (min-width: 680px) and (max-width: 1100px) and (max-aspect-ratio: 1/1) {
+  .about__blocks {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about__block:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .about__block:first-child p {
+    max-width: 58ch;
+  }
+
+  .motohub__intro .facts,
+  .peacock__text .facts {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 18px 60px;
+    align-items: start;
+  }
+
+  .motohub__intro .facts__summary,
+  .peacock__text .facts__summary {
+    grid-row: span 2;
+  }
+
+  .clocks ul {
+    column-gap: 48px;
+  }
+}
+
+/* ---------- Phones held sideways ---------- */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .nav {
+    padding-block: 6px;
+  }
+
+  .hero__base {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    padding-bottom: 12px;
+  }
+
+  .hero__lead {
+    max-width: 30ch;
+    font-size: 1.06rem;
+  }
+
+  .hero__scroll {
+    display: none;
+  }
+
+  .hero__sky {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .hero__place {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .hero__place .clock {
+    font-size: 1.2rem;
+  }
+
+  .track__plot {
+    height: 34px;
+  }
+
+  .track__sun {
+    width: 24px;
+    height: 24px;
+    margin: -12px;
+  }
+
+  .track__labels {
+    gap: 6px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .menu {
+    gap: 12px;
+    padding: 58px var(--gutter) 12px;
+  }
+
+  .menu__link {
+    font-size: 13svh;
+  }
+
+  .skills {
+    gap: 12px;
+    padding: 58px var(--gutter) 10px;
+  }
+
+  .skills__head {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .skills__title {
+    font-size: 1.7rem;
+  }
+
+  .skills__title span {
+    display: block;
+  }
+
+  .skills__groups {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 32px;
+  }
+
+  .skills__group ul,
+  .skills__group:nth-child(even) ul {
+    flex-wrap: nowrap;
+    font-size: 2.6vw;
+  }
+
+  .skills__result {
+    min-height: 1.4em;
+    font-size: 0.94rem;
+  }
+
+  .principle {
+    gap: 18px;
+    padding-block: 56px 16px;
+  }
+
+  .principle__note {
+    max-width: 60ch;
+    font-size: 1.06rem;
+  }
+}
+
+/* ---------- The smallest phones ---------- */
+
+@media (max-width: 350px) {
+  .skills__picker button {
+    padding: 0 7px;
+    font-size: 0.84rem;
+  }
+
+  .skills__groups {
+    gap: 7px;
   }
 }

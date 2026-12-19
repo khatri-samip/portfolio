@@ -47,11 +47,6 @@ export const principles = [
     note: 'A beautiful form that loses your booking is a broken form.',
   },
   {
-    id: 'performance',
-    text: 'Performance is part of good design.',
-    note: 'Waiting is the first thing a visitor experiences.',
-  },
-  {
     id: 'intent',
     text: 'Every interaction should feel intentional.',
     note: 'Motion should answer something you did, or show you something true.',

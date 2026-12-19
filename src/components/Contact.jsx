@@ -14,10 +14,15 @@ export default function Contact() {
       const mm = gsap.matchMedia();
       mm.add(media.motion, () => {
         // Sunrise: the section is uncovered by a disc coming up over the fold.
+        // Its final radius is measured, so it always clears the furthest corner.
+        const reach = () => {
+          const { offsetWidth: w, offsetHeight: h } = root.current;
+          return Math.ceil(Math.hypot(w / 2, Math.max(h, window.innerHeight) - window.innerHeight * 0.3)) + 40;
+        };
         gsap.fromTo(
           '.contact__sun',
           { clipPath: 'circle(0px at 50% 46vh)' },
-          { clipPath: 'circle(110vmax at 50% 46vh)', ease: 'power2.in', scrollTrigger: { trigger: root.current, start: 'top 90%', end: 'top top', scrub: true } },
+          { clipPath: () => `circle(${reach()}px at 50% 46vh)`, ease: 'power2.in', scrollTrigger: { trigger: root.current, start: 'top 90%', end: 'top top', scrub: true, invalidateOnRefresh: true } },
         );
         SplitText.create('.contact__title', {
           type: 'words',

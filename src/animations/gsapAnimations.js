@@ -13,8 +13,12 @@ export { gsap, ScrollTrigger, SplitText, useGSAP };
 
 export const media = {
   motion: '(prefers-reduced-motion: no-preference)',
-  desktop: '(prefers-reduced-motion: no-preference) and (min-width: 901px)',
-  mobile: '(prefers-reduced-motion: no-preference) and (max-width: 900px)',
+  // Upright tablets count as "mobile" here: they get the stacked, swipeable layout.
+  // Keep these in step with the matching breakpoint in global.css.
+  desktop:
+    '(prefers-reduced-motion: no-preference) and (min-width: 1101px), (prefers-reduced-motion: no-preference) and (min-width: 901px) and (min-aspect-ratio: 1001/1000)',
+  mobile:
+    '(prefers-reduced-motion: no-preference) and (max-width: 900px), (prefers-reduced-motion: no-preference) and (max-width: 1100px) and (max-aspect-ratio: 1/1)',
   finePointer: '(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)',
 };
 

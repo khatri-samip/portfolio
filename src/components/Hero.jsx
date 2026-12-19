@@ -9,7 +9,7 @@ import { profile } from '../data/profile';
 import Clock from './Clock';
 import SunTrack from './SunTrack';
 
-const NARROW = '(max-width: 760px), (max-aspect-ratio: 1/1)';
+const NARROW = '(max-width: 560px), (max-aspect-ratio: 1/1)';
 const NOTES = {
   day: 'These shadows are accurate. They follow the sun over Kathmandu, right now.',
   night: 'The sun is down in Kathmandu, so the light is yours. Move it across the letters.',
@@ -65,8 +65,13 @@ export default function Hero({ started, onReady }) {
         const s = new SundialScene(canvas.current, { narrow });
         scene.current = s;
         if (still || root.current.dataset.risen) s.letters.forEach((l) => (l.rise = 1));
-        observer = new ResizeObserver(([entry]) => s.resize(entry.contentRect.width, entry.contentRect.height));
+        // The lettering is fitted to the space between the navigation and the text.
+        const base = root.current.querySelector('.hero__base');
+        const fit = () => s.resize(root.current.clientWidth, root.current.clientHeight, base.offsetTop);
+        observer = new ResizeObserver(fit);
         observer.observe(root.current);
+        observer.observe(base);
+        fit();
         apply(minutesRef.current);
         tick = (time, delta) => {
           if (window.scrollY < window.innerHeight * 1.05) s.tick(still, delta);
